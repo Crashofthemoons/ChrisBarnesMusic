@@ -1,25 +1,24 @@
 <div class="page-content">
     <h3>Upcoming Shows</h3>
-    <!-- Added function parenthesis to execution block -->
-    @for(event of allEvents(); track event.id) {
+    @for(fEvent of futureEvents(); track fEvent.id) {
         <div class="card mb-3">
             <div class="row g-0">
                 <div class="col-md-4">
-                    @if(event.acf?.eventphoto) {
-                        <img [src]="event.acf.eventphoto" class="img-fluid" alt="Event Image">
+                    @if(fEvent.acf?.eventphoto) {
+                        <img [src]="fEvent.acf.eventphoto" class="img-fluid" alt="Event Image">
                     }
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
-                        <p class="card-text">{{event.acf?.eventdate}}</p>
+                        <p class="card-text">{{fEvent.acf?.eventdate}}</p>
                         <h5 class="card-title">
-                            <a [href]="event.acf?.locationurl || '#'" target="_blank">
-                                {{event.acf?.eventlocation || 'No Location Provided'}}
+                            <a [href]="fEvent.acf?.locationurl || '#'" target="_blank">
+                                {{fEvent.acf?.eventlocation || 'No Location Provided'}}
                             </a>
                         </h5>
                         <p class="card-text">
-                            <a [href]="event.acf?.addressurl || '#'" target="_blank">
-                                {{event.acf?.eventaddress}}
+                            <a [href]="fEvent.acf?.addressurl || '#'" target="_blank">
+                                {{fEvent.acf?.eventaddress}}
                             </a>
                         </p>
                     </div>
@@ -28,5 +27,34 @@
         </div>
     } @empty {
         <p>No upcoming shows found.</p>
+    }
+    <h3>Previous Shows</h3>
+    @for(pEvent of pastEvents(); track pEvent.id) {
+        <div class="card mb-3">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    @if(pEvent.acf?.eventphoto) {
+                        <img [src]="pEvent.acf.eventphoto" class="img-fluid" alt="Event Image">
+                    }
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <p class="card-text">{{pEvent.acf?.eventdate}}</p>
+                        <h5 class="card-title">
+                            <a [href]="pEvent.acf?.locationurl || '#'" target="_blank">
+                                {{pEvent.acf?.eventlocation || 'No Location Provided'}}
+                            </a>
+                        </h5>
+                        <p class="card-text">
+                            <a [href]="pEvent.acf?.addressurl || '#'" target="_blank">
+                                {{pEvent.acf?.eventaddress}}
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    } @empty {
+        <p>No previous shows found.</p>
     }
 </div>

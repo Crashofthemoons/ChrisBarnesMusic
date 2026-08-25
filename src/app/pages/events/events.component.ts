@@ -15,7 +15,8 @@ export class EventsComponent implements OnInit {
   private httpClient = inject(HttpClient);
 
   // Use a signal initialized to an empty array to protect template initialization
-  allEvents = signal<WpEvent[]>([]);
+  pastEvents = signal<WpEvent[]>([]);
+  futureEvents = signal<WpEvent[]>([]);
 
   ngOnInit(): void {
     this.getEvents();
@@ -26,7 +27,7 @@ export class EventsComponent implements OnInit {
       next: (results) => {
         if (results && Array.isArray(results)) {
           this.sortEvents(results);
-          this.allEvents.set(results); // Update the signal securely
+          this.filterEventsByTodaysDate(results);
         }
       },
       error: (err) => console.error('HTTP Failure:', err)
@@ -38,9 +39,20 @@ export class EventsComponent implements OnInit {
           let aDate = new Date(a.acf!.eventdate!);
           let bDate = new Date(b.acf!.eventdate!);
           if (!aDate || !bDate) return -1;
-          console.log(aDate, bDate, 'event date')
 
           return bDate.getTime() - aDate.getTime();
     });
+  }
+
+  filterEventsByTodaysDate(events: WpEvent[]) {
+    const today = new Date();
+    const fEvents = events.filter((e) => {
+        return today <= new Date(e.acf!.eventdate!)
+    })
+    const pEvents = events.filter((e) => {
+        return today > new Date(e.acf!.eventdate!)
+    })
+    this.futureEvents.set(fEvents);
+    this.pastEvents.set(pEvents);
   }
 }
