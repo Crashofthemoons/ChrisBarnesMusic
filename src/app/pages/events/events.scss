@@ -1,24 +1,26 @@
-
 .page-content {
-    padding-top: 48px;
+    padding-top: 120px;
 }
+
 .card {
     border-style: none;
 }
-.img-fluid {
-    display: block;
-    margin-left: auto;
+
+.img {
     max-width: 200px;
     max-height: 140px;
 }
+
 a {
     text-decoration: none;
     color: inherit;
 }
+
 a:hover {
     cursor: pointer;
     text-decoration: underline;
 }
+
 h3 {
     text-align: center;
 }

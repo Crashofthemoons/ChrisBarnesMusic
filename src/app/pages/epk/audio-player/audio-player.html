@@ -1,0 +1,58 @@
+ <div class="player-card">
+    <audio #audioPlayer
+           [src]="currentTrack().url"
+           (timeupdate)="updateTime()"
+           (ended)="onEnded()">
+    </audio>
+
+    <!-- Title & Artist Display Area -->
+    <div class="track-info">
+        <div class="track-title">{{ currentTrack().title }}</div>
+        <div class="track-artist" style="opacity: 0.7; font-size: 0.9em;">{{ currentTrack().artist }}</div>
+    </div>
+
+    <div class="controls">
+        <button (click)="previousTrack()" [disabled]="currentTrackIndex() === 0">⏮</button>
+
+        <button (click)="togglePlay()">
+            @if (isPlaying()) {
+                <img src="pause-fill.svg" alt="Pause">
+            } @else {
+                <img src="play-fill.svg" alt="Play">
+            }
+        </button>
+
+        <button (click)="nextTrack()" [disabled]="currentTrackIndex() === tracks.length - 1">⏭</button>
+
+        <span>{{ currentTime() }} / {{ duration() }}</span>
+    </div>
+
+    <!-- Progress Bar -->
+    <input type="range" [value]="progress()" (input)="seek($event)" min="0" max="100">
+
+    <!-- Volume Control Bar -->
+    <div class="volume-container" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+        <span style="font-size: 0.9em;"><img src="volume-down-fill.svg" alt="Volume Down"></span>
+        <input type="range" [value]="volume()" (input)="setVolume($event)" min="0" max="100" style="flex: 1;">
+        <span style="font-size: 0.9em;"><img src="volume-up-fill.svg" alt="Volume Up"></span>
+
+    </div>
+
+    <!-- Interactive Track Selector Playlist Selection List -->
+    <div class="playlist-container" style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+        <div style="font-size: 0.85em; font-weight: bold; margin-bottom: 5px; opacity: 0.6;">SELECT A TRACK</div>
+        <ul style="list-style: none; padding: 0; margin: 0; max-height: 150px; overflow-y: auto;">
+            @for (track of tracks; track track.url; let idx = $index) {
+                <li (click)="selectTrack(idx)"
+                    [style.font-weight]="currentTrackIndex() === idx ? 'bold' : 'normal'"
+                    [style.background-color]="currentTrackIndex() === idx ? 'rgba(255,255,255,0.1)' : 'transparent'"
+                    style="padding: 6px 10px; cursor: pointer; border-radius: 4px; display: flex; justify-content: space-between; font-size: 0.9em;">
+                    <span>{{ track.title }} - <small style="opacity: 0.7;">{{ track.artist }}</small></span>
+                    @if (currentTrackIndex() === idx && isPlaying()) {
+                        <span><img src="soundwave.svg" alt="Now Playing"></span>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+</div>

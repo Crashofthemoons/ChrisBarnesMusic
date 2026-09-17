@@ -8,8 +8,10 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
     providers: [],
     imports: [RouterLinkActive, RouterLink]
 })
-export class HeaderComponent implements OnInit {
-    ngOnInit(): void {
-    }
+export class HeaderComponent {
+   isMenuCollapsed = true;
 
+  toggleMenu() {
+    this.isMenuCollapsed = !this.isMenuCollapsed;
+  }
 }
